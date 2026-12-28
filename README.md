@@ -1,15 +1,19 @@
-# ROX SEA Stats Generator — V8.1 Hybrid Edition
+# ROX SEA Stats Generator — V8.2 Hybrid Edition
 
-Unofficial character progression planner, converted from V8.0 into a hybrid project. **The V8.0 calculation logic, reference attributes, UI styling and saved-build schema are retained.** The display version is 8.1; saved JSON continues to use schema version 8.
+Unofficial character progression planner, converted from V8.0 into a hybrid project. **The V8.0 calculation logic, reference attributes, existing calculation behavior and saved-build schema are retained.** The display version is 8.2; saved JSON continues to use schema version 8.
 
 ## Quick start (no Node.js required)
 
 1. Extract the ZIP.
 2. Open the extracted project root in VS Code.
 3. Open `index.html` with Live Server, or open it directly in a desktop browser. Keep the folders and relative file paths intact.
-4. To use or share the single offline file, open `dist/ROX_SEA_Stats_Generator_V8.1.html` instead. It contains all CSS and JavaScript.
+4. To use or share the single offline file, open `dist/ROX_SEA_Stats_Generator_V8.2.html` instead. It contains all CSS and JavaScript.
 
 Both editions use browser-local storage. Saved values are shared when opened on the same origin and storage partition, but different websites/devices or file URLs may have separate storage. Export a build JSON and import into the other edition when needed.
+
+## Character Stats — V8.2
+
+Open Character stats and choose Base Stats, Details or All stats. The compact sheet groups tracked offensive attributes; Edit targets enables input fields. All stats retains the original editable table. The Equipment snapshot shows the current refinement and upgrade levels. The supplied UI screenshots guide grouping only; no new benchmark values, game assets or combat formulas are introduced.
 
 ## Project structure
 
@@ -34,13 +38,14 @@ js/
   storage.js               # Local storage, import validation, saved build view
   equipment.js             # Equipment / cards / enchantments
   stats.js                 # Character totals, matching source deltas and comparison
+  character-sheet.js       # Compact Base Stats / Details sheet and edit mode
   awakening.js             # Tier requirements, progress and multiplier
   export.js                # Text and JSON export
   main.js                  # Rendering, events and initialization
 scripts/build.mjs          # Generates the offline HTML from the source files
 tests/planner.test.mjs     # Node regression checks
 dist/
-  ROX_SEA_Stats_Generator_V8.1.html
+  ROX_SEA_Stats_Generator_V8.2.html
 package.json
 .github/workflows/build.yml # Validation and release artifact on push
 .nojekyll                  # Serve static files as-is with GitHub Pages
@@ -90,7 +95,7 @@ Online app URL pattern:
 
 Direct offline-file URL pattern:
 
-`https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/dist/ROX_SEA_Stats_Generator_V8.1.html`
+`https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/dist/ROX_SEA_Stats_Generator_V8.2.html`
 
 The included workflow builds and tests the source on main pushes, pull requests or manual runs. The fresh standalone HTML is attached to successful workflow runs as an artifact. It does not deploy Pages or commit dist/ automatically. If you edit only via GitHub's web UI, the Actions artifact is fresh, but the repository's dist/ file remains unchanged until you upload/commit a regenerated file.
 
@@ -104,7 +109,7 @@ npm test
 npm run build
 npm run check
 git add .
-git commit -m "Upgrade ROX generator to V8.1 hybrid architecture"
+git commit -m "Upgrade ROX generator to V8.2 hybrid architecture"
 git push
 ```
 

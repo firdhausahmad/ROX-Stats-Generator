@@ -1,5 +1,11 @@
 # Changelog
 
+## 8.2.0 — Character Stats presentation
+
+- Added a compact Base Stats / Details layout with familiar offensive attribute groups, an inline equipment snapshot and a dedicated edit mode.
+- Retained the full editable table under All stats.
+- No reference stat or calculation changes. Existing V8 schema remains compatible.
+
 ## 8.1.0 — Hybrid architecture
 
 - Separated V8.0 source into HTML, CSS, reference-data files and focused JavaScript files.

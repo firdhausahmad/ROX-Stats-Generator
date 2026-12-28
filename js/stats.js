@@ -15,6 +15,7 @@ function statDelta(n){
 }
 const stat=i=>Math.max(0,get("stats"+i,GROUPS.stats[i][1],GROUPS.stats[i][2])+statDelta(GROUPS.stats[i][0]));
 function statPanel(g){
+ if(g==="stats")return characterSheet();
  const rows=GROUPS[g].map((r,i)=>[esc(r[0]),'<span class="muted">'+fmt(r[1],r[2])+'</span>',input(g+i,get(g+i,r[1],r[2]),r[0]+(r[2]?" (%)":""),!r[2]),'<strong>'+fmt(g==="stats"?stat(i):sources(g,i),r[2])+'</strong>']);
  const opt=g==="stats"?checkbox("linked",state.linked,"Link matching additive bonuses"):checkbox("active."+g,state.active[g],"Apply module");
  const desc=g==="stats"?"Editable proportional targets precede any linked source adjustments.":g==="pet"?"Pet level, skill and attributes are theoretical targets; PvP effects are not MVP bonuses.":"Offensive attribute targets from the reference build.";

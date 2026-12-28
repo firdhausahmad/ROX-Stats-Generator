@@ -111,7 +111,7 @@ for (const offline of [false, true]) {
   });
 }
 test('offline build contains no external style or script references',()=>{
-  assert.equal(files.length,18);
+  assert.equal(files.length,19);
   assert.doesNotMatch(release,/<script\b[^>]*\bsrc\s*=|<link\b[^>]*\brel=["']stylesheet["']/i);
   assert.match(release,/<style>/);
   assert.match(release,/<script>/);
@@ -123,3 +123,37 @@ test('modular and offline values match at all Level 1–160 targets',()=>{
     assert.equal(a.run(expression),b.run(expression),'Base Level '+l);
   }
 });
+for (const offline of [false,true]) {
+  test((offline?'offline':'modular')+': character sheet grouping, navigation and editing',()=>{
+    const {run,el,eventHandlers}=boot(offline);
+    const click=(action,value)=>eventHandlers.click({target:{closest:()=>({dataset:{action,value}})}});
+    run('go("stats");changeLevel(160)');
+    const content=()=>el('content').innerHTML;
+    assert.match(content(),/Base Stats/);
+    assert.match(content(),/Physical attributes/);
+    assert.match(content(),/2,288,273/);
+    assert.match(content(),/Equipment/);
+    assert.doesNotMatch(content(),/data-key="stats2"/);
+    click('sheet-edit');
+    assert.match(content(),/data-key="stats2"/);
+    eventHandlers.change({target:{dataset:{key:'stats2'},value:'2000000'}});
+    assert.equal(run('stat(2)'),2000000);
+    assert.match(content(),/2,000,000/);
+    click('sheet-tab','details');
+    assert.match(content(),/Advanced Stats/);
+    assert.match(content(),/Elemental Enhancement/);
+    assert.match(content(),/Size Counter/);
+    assert.match(content(),/data-key="stats10"/);
+    eventHandlers.change({target:{dataset:{key:'stats10'},value:'500'}});
+    assert.equal(run('stat(10)'),500);
+    click('sheet-edit');
+    assert.doesNotMatch(content(),/data-key="stats10"/);
+    assert.match(content(),/500.00%/);
+    click('sheet-tab','all');
+    assert.equal((content().match(/data-key="stats\d+"/g)||[]).length,14);
+    assert.equal(run('JSON.stringify(Object.values(SHEET_GROUPS).flat().flatMap(g=>g[1]).sort((a,b)=>a-b))'),JSON.stringify(Array.from({length:14},(_,i)=>i)));
+    click('sheet-tab','base');
+    click('goto','equip');
+    assert.equal(run('state.tab'),'equip');
+  });
+}

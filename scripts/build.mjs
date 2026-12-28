@@ -5,7 +5,7 @@ import { resolve, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-export const RELEASE = 'dist/ROX_SEA_Stats_Generator_V8.1.html';
+export const RELEASE = 'dist/ROX_SEA_Stats_Generator_V8.2.html';
 
 export function listScripts(html) {
   return [...html.matchAll(/<script\s+src="([^"]+)"\s+defer><\/script>/g)].map(m => m[1]);

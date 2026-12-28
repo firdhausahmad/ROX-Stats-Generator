@@ -23,6 +23,8 @@ document.addEventListener("click",e=>{
  if(b.dataset.level){changeLevel(b.dataset.level);return}
  const a=b.dataset.action;
  if(a==="goto")go(b.dataset.value);
+ else if(a==="sheet-tab"&&["base","details","all"].includes(b.dataset.value)){sheetView=b.dataset.value;render()}
+ else if(a==="sheet-edit"){sheetEditing=!sheetEditing;render()}
  else if(a==="select-equip"){state.selected=Number(b.dataset.index);render()}
  else if(a==="awake-type"){state.awakeType=b.dataset.value;render()}
  else if(a==="add-card"){if(state.cards[state.selected].length>=12)return toast("Maximum 12 simulated card slots.");state.cards[state.selected].push(0);render()}
