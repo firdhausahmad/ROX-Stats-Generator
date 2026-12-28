@@ -1,0 +1,18 @@
+"use strict";
+// Equipment levels, card/enchantment editor, and enchantment target adjustments.
+const refLevels=()=>EQUIPMENT.map((_,i)=>get("r"+i,15));
+const upgradeLevels=()=>UPGRADE.map((b,i)=>get("u"+i,b));
+const enchantLevel=(i,j)=>get("el"+i+"-"+j,ENCHANTS[i][j][0]==="Unknown"?0:15);
+const enchantTotals=()=>EQUIPMENT.map((_,i)=>ENCHANTS[i].reduce((a,_,j)=>a+enchantLevel(i,j),0));
+const enchantType=(i,j)=>state.types[i+"-"+j]||ENCHANTS[i][j][0];
+const enchantUnit=(i,j)=>ENCHANT_TYPES.includes(enchantType(i,j))&&["STR","DEX","AGI","P.ATK","ASPD","CRIT","Unknown"].includes(enchantType(i,j))?"":"%";
+const enchantValue=(i,j)=>get("ev"+i+"-"+j,ENCHANTS[i][j][1],enchantUnit(i,j));
+function equipmentPanel(){
+ const rows=EQUIPMENT.map((n,i)=>['<strong>'+esc(n)+'</strong><div class="muted small">'+esc(SLOT[i])+'</div>','<span class="muted">+15 / '+UPGRADE[i]+'</span>',input("r"+i,refLevels()[i],SLOT[i]+" refinement",true),input("u"+i,upgradeLevels()[i],SLOT[i]+" upgrade",true),button("select-equip","Details","text-button",'data-index="'+i+'"')]);
+ const i=state.selected;
+ const ench=ENCHANTS[i].map((e,j)=>'<div class="mini"><h3>Slot '+(j+1)+'</h3><div class="field-grid"><div><label>Enchantment</label><select data-type="'+i+'-'+j+'" aria-label="Enchantment type '+(j+1)+'">'+ENCHANT_TYPES.map(x=>option(x,x,enchantType(i,j))).join("")+'</select></div><div><label>Level</label>'+input("el"+i+"-"+j,enchantLevel(i,j),"Enchant level "+(j+1),true)+'</div><div><label>Value '+enchantUnit(i,j)+'</label>'+input("ev"+i+"-"+j,enchantValue(i,j),"Enchant value "+(j+1))+'</div><div><label>Location</label><input data-city="'+i+'-'+j+'" value="'+esc(state.cities[i+"-"+j]??e[2])+'" aria-label="Enchant location '+(j+1)+'"></div></div><p class="hint">Reference: '+esc(e[0])+' '+fmt(e[1],e[3])+' · '+esc(e[2])+' · Lv. '+(e[0]==="Unknown"?0:15)+'</p></div>').join("");
+ const cards=state.cards[i].map((c,j)=>'<div class="mini"><div class="inline-actions"><h3>Card slot '+(j+1)+'</h3>'+button("remove-card","Remove","text-button",'data-index="'+j+'"')+'</div><select data-card="'+j+'" aria-label="Card slot '+(j+1)+'">'+CARDS.map((a,k)=>option(k,a[0],c)).join("")+'</select>'+CARDS[c][1].map(e=>row(e[0],fmt(e[1]*(state.cardMode==="scaled"?ratio():1),e[2]))).join("")+'</div>').join("");
+ return panel("Equipment progression","Refinement and upgrade levels scale with the selected Base Level.",table(["Equipment","Reference + / Lv.","Refine +","Upgrade Lv.",""],rows),'<select class="small-input" data-setting="round" aria-label="Level rounding">'+option("nearest","Nearest level",state.round)+option("up","Round up",state.round)+'</select>')+
+ panel("Equipment details","Edit enchantments and cards for each equipment slot.",'<div class="panel-body"><label>Equipment slot</label><select data-setting="selected">'+EQUIPMENT.map((e,k)=>option(k,e,i)).join("")+'</select><div class="spacer">'+(i===7||i===6?'<label>'+ (i===7?"Refinement Crit DMG Bonus (%)":"Refinement STR increase (%)")+'</label>'+input("rb"+i,get("rb"+i,i===7?240:48,"%"),"Refinement bonus"):'')+'</div><h3 class="spacer">Enchantments</h3><div class="spacer">'+ench+'</div><h3 class="spacer">Cards</h3><div class="spacer"><label>Card bonus mode</label><select data-setting="cardMode">'+option("scaled","Proportional bonus targets",state.cardMode)+option("fixed","Fixed card effects",state.cardMode)+'</select></div><div class="spacer">'+cards+'</div><div class="spacer">'+button("add-card","Add simulated card slot")+'</div></div>');
+}
+function setEnchantLevel(i,j,n){n=Math.round(clamp(n));set("el"+i+"-"+j,n);const e=ENCHANTS[i][j];if(enchantType(i,j)===e[0])set("ev"+i+"-"+j,e[1]*n/15)}
