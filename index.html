@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101c31">
+<title>ROX SEA · Build Planner</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brandmark" aria-hidden="true">R</span><div><strong>ROX Build Planner</strong><small>SEA · Standalone V8.0</small></div></div>
+    <div class="nav-label">BUILD MODULES</div>
+    <nav id="navigation" aria-label="Build modules">
+      <button data-tab="summary" class="nav-button"><span>▦</span>Overview</button>
+      <button data-tab="stats" class="nav-button"><span>▥</span>Character stats</button>
+      <button data-tab="equip" class="nav-button"><span>◇</span>Equipment</button>
+      <button data-tab="div" class="nav-button"><span>✦</span>Divinity</button>
+      <button data-tab="awake" class="nav-button"><span>⬡</span>Awakening</button>
+      <button data-tab="comp" class="nav-button"><span>◎</span>Companion</button>
+      <button data-tab="pet" class="nav-button"><span>♧</span>Pet</button>
+      <button data-tab="compare" class="nav-button"><span>⇄</span>Build comparison</button>
+      <button data-tab="history" class="nav-button"><span>◷</span>Saved builds</button>
+    </nav>
+    <div class="side-note"><strong>Planning model</strong><p>Linear targets are estimates, not confirmed in-game requirements.</p></div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div><div class="eyebrow">REFERENCE BUILD / SITI MITOIII</div><h1 id="pageTitle">Build overview</h1></div>
+      <div class="actions"><button id="saveBtn" class="button secondary">Save build</button><button id="exportBtn" class="button primary">Export JSON</button></div>
+    </header>
+    <section class="level-panel" aria-label="Base level controls">
+      <div class="level-left"><label for="levelInput">Target base level</label><div class="level-value"><input id="levelInput" type="number" min="1" max="160" step="1" value="60"><span>/ 160</span></div></div>
+      <div class="level-middle"><div class="range-label"><span>Progression</span><strong id="ratioLabel">37.50%</strong></div><input id="levelSlider" type="range" min="1" max="160" step="1" value="60" aria-label="Target base level"><div class="presets" id="presets"></div></div>
+      <div class="level-right"><label for="buildName">Build name</label><input id="buildName" type="text" value="My ROX build" maxlength="100"><button id="resetBtn" class="button text-button">Reset targets</button></div>
+    </section>
+    <div id="metrics" class="metrics"></div>
+    <section id="content" class="content" aria-live="polite"></section>
+    <footer><span>Unofficial fan-made planner · Data from your supplied reference screenshots.</span><button id="copyBtn" class="button text-button">Copy build summary</button></footer>
+  </main>
+</div>
+<input id="importFile" type="file" accept=".json,application/json" hidden>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
